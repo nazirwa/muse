@@ -1,0 +1,16 @@
+# Implementation Plan
+1. Parse command-line arguments: input file, output file (optional, default `output.txt`).
+2. Read prompt text from the input file.
+3. Configure a logger to write to `error.log` (default) or a user-specified path.
+4. Send a POST request to the local Ollama endpoint `http://localhost:11434/api/generate` with JSON payload:
+   ```json
+   {
+     "model": "gemma3:27b",
+     "prompt": "<prompt text>",
+     "stream": false
+   }
+   ```
+5. On success, extract the `response` field from the JSON reply.
+6. Write the response text to the specified output file.
+7. Handle HTTP errors, JSON decoding errors, and I/O errors by logging to `error.log` and exiting with a non-zero status.
+8. Provide clear usage help via `argparse`.
